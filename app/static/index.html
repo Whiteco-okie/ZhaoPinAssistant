@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🌸 宝宝的贴心助手</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<!-- ── Login Overlay ── -->
+<div id="login-overlay" class="login-overlay">
+  <div class="login-card">
+    <div class="login-icon">🐣</div>
+    <h1 class="login-title">宝宝的贴心助手</h1>
+    <p class="login-subtitle">陪你一起找到心仪的直播工作 ✨</p>
+    <div class="login-form">
+      <div class="login-field">
+        <label>用户名</label>
+        <input type="text" id="login-username" placeholder="输入用户名" autocomplete="off">
+      </div>
+      <div class="login-field">
+        <label>密码</label>
+        <input type="password" id="login-password" placeholder="输入密码" autocomplete="off">
+      </div>
+      <div id="login-error" class="login-error"></div>
+      <button id="btn-login" class="login-btn">进入 🌷</button>
+    </div>
+  </div>
+</div>
+
+<div id="app" style="display:none;">
+  <!-- ── Sidebar ── -->
+  <aside id="sidebar">
+    <div class="sidebar-header">
+      <h1>🐣 宝宝的贴心助手</h1>
+      <button id="btn-new-chat">🌸 新对话</button>
+    </div>
+    <div id="conversation-list"></div>
+    <div class="sidebar-footer">
+      <span id="job-count-badge">📦 加载中...</span>
+      <div class="sidebar-footer-right">
+        <button id="btn-favorites" class="sidebar-icon-btn" data-tooltip="收藏夹">⭐</button>
+        <button id="btn-comfort" class="sidebar-icon-btn" data-tooltip="休息一下">🌿</button>
+        <button id="btn-settings" class="sidebar-icon-btn" data-tooltip="设置">⚙️</button>
+        <button id="btn-logout" class="sidebar-icon-btn" data-tooltip="退出登录">🚪</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ── Main Content ── -->
+  <main id="main-content">
+
+    <!-- Chat Container -->
+    <div id="chat-container">
+      <!-- Welcome -->
+      <div id="chat-welcome" class="chat-welcome">
+        <div class="icon">🐣</div>
+        <h2>宝宝来啦～ 🥰</h2>
+        <p>别担心，我们一起慢慢看，一定能找到适合你的直播工作！</p>
+        <div class="examples">
+          <p style="font-weight:600;margin-bottom:8px;color:var(--text);">💡 试试这样问我：</p>
+          <ul>
+            <li onclick="if(window.app.chat.currentConvId){document.getElementById('chat-input').value=this.textContent;window.app.chat.send()}">
+              "宝宝在广州找直播主播的工作～"
+            </li>
+            <li onclick="if(window.app.chat.currentConvId){document.getElementById('chat-input').value=this.textContent;window.app.chat.send()}">
+              "深圳有哪些直播运营的岗位呀？月薪1万以上的🥺"
+            </li>
+            <li onclick="if(window.app.chat.currentConvId){document.getElementById('chat-input').value=this.textContent;window.app.chat.send()}">
+              "大专学历、不限经验的直播工作有哪些？"
+            </li>
+            <li onclick="if(window.app.chat.currentConvId){document.getElementById('chat-input').value=this.textContent;window.app.chat.send()}">
+              "广州天河区的带货主播工作～"
+            </li>
+          </ul>
+        </div>
+        <div class="welcome-encourage">
+          🌟 别给自己太大压力，每个主播都是从零开始的哦～
+        </div>
+      </div>
+
+      <!-- Messages -->
+      <div id="chat-messages" style="display:none;"></div>
+
+      <!-- Input -->
+      <div id="chat-input-area">
+        <textarea id="chat-input" rows="1" placeholder="跟宝宝说说你想找什么样的工作..." oninput="this.style.height='auto';this.style.height=Math.min(this.scrollHeight,120)+'px'"></textarea>
+        <button id="btn-send" disabled>发送 💕</button>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<!-- ── Comfort Modal ── -->
+<div id="comfort-modal" class="comfort-overlay" style="display:none;">
+  <div class="comfort-card">
+    <div class="comfort-emoji">☕</div>
+    <h2>宝宝辛苦啦～</h2>
+    <p>你已经认真看了这么久，真的很棒！</p>
+    <p>找工作不用急，好机会值得等待 💪</p>
+    <p class="comfort-rest">站起来走走，喝杯水，让眼睛休息一下吧 🌷</p>
+    <button id="btn-comfort-close" class="comfort-btn">好～ 休息一下</button>
+    <button id="btn-comfort-continue" class="comfort-btn-secondary">还想再看看</button>
+  </div>
+</div>
+
+<script src="/js/api.js?v=3"></script>
+<script src="/js/jobs.js?v=3"></script>
+<script src="/js/chat.js?v=3"></script>
+<script src="/js/app.js?v=3"></script>
+</body>
+</html>
